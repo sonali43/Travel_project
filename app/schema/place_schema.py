@@ -17,9 +17,9 @@ class PlaceUpdate(BaseModel):
     address:str |None=None
     city:str | None=None
     state:str|None=None
-    estimated_cost:float |None=Field(default=None, ge=0)
-    latitude:float |None=Field(default=None, ge= -90, le=90)
-    longitude:float |None=Field(default=None, ge=-180, le=180)
+    estimated_cost:float |None=None
+    latitude:float |None=None
+    longitude:float |None=None
     category_id : int|None=None
     
 class PlaceResponse(BaseModel):

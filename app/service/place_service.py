@@ -56,7 +56,7 @@ class PlaceService:
                 status_code=404,
                 detail="Place not found"
             )
-        return self.repo.update_place(place_id,place_date)
+        return self.repo.update_place(place,place_date)
     
     def delete_place(self,place_id:int):
         place=self.repo.get_place_by_id(place_id)

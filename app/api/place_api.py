@@ -37,7 +37,7 @@ def get_place_by_state(state:str,db:Session=Depends(get_db)):
     service=PlaceService(db)
     return service.get_place_by_state(state)
 
-@place_router.put("/{place_id}", response_model=PlaceResponse)
+@place_router.post("/{place_id}", response_model=PlaceResponse)
 def update_place(place_id:int,place_data:PlaceUpdate,db:Session=Depends(get_db),current_user=Depends(get_admin_user)):
     service= PlaceService(db)
     return service.update_place(place_id,place_data)
