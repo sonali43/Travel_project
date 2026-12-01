@@ -34,16 +34,16 @@ def get_wishlist_by_place_id(place_id: int,db: Session = Depends(get_db)):
     service = WishlistService(db)
     return service.get_wishlist_by_place_id(place_id)
 
-@wishlist_router.get("/check/{users_id}/{place_id}", response_model=WishlistRespone)
-def check_wishlist_exist(users_id: int,place_id: int,db: Session = Depends(get_db)):
-    service = WishlistService(db)
-    return service.check_wishlist_exist(users_id, place_id)
+# @wishlist_router.get("/check/{users_id}/{place_id}", response_model=WishlistRespone)
+# def check_wishlist_exist(users_id: int,place_id: int,db: Session = Depends(get_db)):
+#     service = WishlistService(db)
+#     return service.check_wishlist_exist(users_id, place_id)
 
-@wishlist_router.delete("/{wishlist_id}")
-def delete_wishlist(wishlist_id: int, db: Session = Depends(get_db)):
-    service = WishlistService(db)
-    service.delete_wishlist(wishlist_id)
-    return {"message": "Wishlist deleted successfully"}
+# @wishlist_router.delete("/{wishlist_id}")
+# def delete_wishlist(wishlist_id: int, db: Session = Depends(get_db)):
+#     service = WishlistService(db)
+#     service.delete_wishlist(wishlist_id)
+#     return {"message": "Wishlist deleted successfully"}
 
 @wishlist_router.delete("/user/{users_id}/place/{place_id}")
 def remove_place_from_wishlist(users_id: int,place_id: int,db: Session = Depends(get_db)):
