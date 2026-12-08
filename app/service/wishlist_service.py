@@ -67,15 +67,15 @@ class WishlistService:
         return self.repo.delete_wishlist(wishlist_id)
 
     
-    # def remove_place_from_wishlist(self, users_id: int, place_id: int):
-    #     wishlist = self.repo.check_wishlist_exist(users_id, place_id)
+    def remove_place_from_wishlist(self, users_id: int, place_id: int):
+        wishlist = self.repo.check_wishlist_exist(users_id, place_id)
 
-    #     if not wishlist:
-    #         raise HTTPException(
-    #             status_code=404,
-    #             detail="This place is not in the user's wishlist"
-    #         )
+        if not wishlist:
+            raise HTTPException(
+            status_code=404,
+            detail="This place is not in the user's wishlist"
+        )
 
-    #     return self.repo.remove_place_from_wishlist(users_id, place_id)
+        return self.repo.remove_place_from_wishlist(users_id, place_id)
   
         
